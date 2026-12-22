@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Compile Include="../src/EventBridge.cs;../src/MixItUpApi.cs;../src/Core/ToolUser.cs" />
+    <Compile Include="../src/Modules/*/*.cs" Exclude="../src/Modules/*/*View.cs;../src/Modules/*/*Module.cs;../src/Modules/*/*Dialogs.cs" />
+  </ItemGroup>
+</Project>

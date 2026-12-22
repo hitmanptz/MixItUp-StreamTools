@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- The SDK's Source Link integration expects 40-character Git object IDs. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>
