@@ -69,14 +69,6 @@ def twitch():
         actions.append(when("stallowed", "true", assign("stgranted", "true")))
         export("Paywall-" + endpoint, actions)
 
-    for endpoint in ("add", "remove"):
-        export("Shoutout-" + endpoint, request(endpoint, dict(roles, targetId="$targetusertwitchid"), "changed"))
-    for mode, login in (("auto", "$username"), ("manual", "$targetusername")):
-        shout = [action("Twitch", ActionType="SendShoutout", Username=login),
-                 action("Chat", ChatText=f"Go check out {login}! https://twitch.tv/{login}")]
-        if mode == "auto":
-            shout = request("shoutout", {"userId": "$usertwitchid"}, "shoutout") + [when("stshoutout", "true", *shout)]
-        export("Shoutout-" + mode, shout)
     export("Raid-incoming", request("raid", dict(user, direction="incoming", viewers="$raidviewercount"), "saved"))
     outgoing = dict(direction="outgoing", userId="$targetusertwitchid", userName="$arg1text", viewers="$raidviewercount")
     export("Raid-outgoing", request("raid", outgoing, "saved"))

@@ -41,14 +41,8 @@ imported [Group Actions](https://mixitup.bot/docs/actions/group-action). It does
 - Test with a harmless action before going live. After Refresh, **Wired** means a check arrived
   this session; **Unknown** is not proof that wiring is missing. The API doesn't expose nested actions.
 
-## Auto Shoutouts and Raid Stats
+## Raid Stats
 
-- Add Twitch logins in Auto Shoutouts. Import `Shoutout-auto` into **Chat User Entrance**,
-  restricted to Twitch. It checks the stored numeric Twitch ID before sending the native shoutout
-  and chat message. Edit the message in the group. Mix It Up's entrance exclusions still apply.
-- Optionally create moderator/broadcaster-only Twitch chat commands for `Shoutout-add`,
-  `Shoutout-remove`, and `Shoutout-manual`. Pass the target as the first argument, e.g. `!so @alice`.
-  The add/remove groups also check the caller's role at the bridge.
 - Import `Raid-incoming` into **Twitch Channel Raided** and `Raid-outgoing` into
   **Twitch Channel Outgoing Raid Completed**. Outgoing raids use the destination login and
   fall back to Developer API lookup when the target ID isn't available. Raid Stats keeps lifetime
@@ -78,13 +72,13 @@ you want or use manual entries. Recording depends on notifications delivered by 
 
 Data lives in `%LOCALAPPDATA%\MixItUp-StreamTools\Data`. Back up this directory before migration.
 With both apps closed, you can copy `earnings_tracker.json`, `raid_history.json`,
-`PeterTTX_Data\auto_shoutout.json`, and `streamtools_theme.json` from an existing StreamTools data
+and `streamtools_theme.json` from an existing StreamTools data
 folder. Recreate paywalls for Mix It Up commands; the original action IDs aren't Mix It Up IDs.
 
 Check `errors.log` in the data directory and the Mix It Up logs for failures. Web Requests are
 local POSTs with header `X-StreamTools: 1` and a JSON object of string values. Free text in
-the imports uses `uriescape` and an `Encoded` suffix. Responses expose `saved`, `changed`,
-`shoutout`, or the paywall fields `allowed`, `redemption`, `hasMessage` and `message`.
+the imports uses `uriescape` and an `Encoded` suffix. Responses expose `saved`
+or the paywall fields `allowed`, `redemption`, `hasMessage` and `message`.
 Never expose the ports publicly.
 
 ## Build and verify
@@ -97,8 +91,8 @@ python3 build_actions.py
 dotnet run --project tests/BridgeChecks.csproj -c Release --self-contained true
 ```
 
-The executable and 33 imports are in `artifacts/win-x64`. The cross-platform checks use
+The executable and 29 imports are in `artifacts/win-x64`. The cross-platform checks use
 temporary data, real loopback HTTP and a simulated Developer API, not a live bot. Verify UI,
 action imports, identifiers and reward outcomes on Windows before using them live.
 
-MIT license. Original StreamTools by HitmanptZ. Auto Shoutout concept by PeterTTX.
+MIT license. Original StreamTools by HitmanptZ.

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
@@ -8,7 +7,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using StreamTools.Modules.ActionPaywall;
-using StreamTools.Modules.AutoShoutouts;
 using StreamTools.Modules.EarningsTracker;
 using StreamTools.Modules.RaidStats;
 
@@ -26,7 +24,6 @@ internal static class EventBridge
             options.Limits.MaxRequestBodySize = 32768;
         });
         var app = builder.Build();
-        var shoutouts = new AutoShoutoutsStore(Path.Combine(folder, "PeterTTX_Data", "auto_shoutout.json"));
         app.Use(async (context, next) =>
         {
             var request = context.Request;
@@ -77,18 +74,6 @@ internal static class EventBridge
                     else if (!ValidId("userId")) return Results.BadRequest();
                     if (!long.TryParse(Arg("viewers"), out long count) || count < 0) return Results.BadRequest();
                     return Results.Ok(new { saved = RaidRecorder.Record(folder, direction, Arg, now) });
-
-                case "shoutout":
-                    if (!ValidId("userId")) return Results.BadRequest();
-                    return Results.Ok(new { shoutout = shoutouts.Load().Contains(Arg("userId")) });
-
-                case "add":
-                case "remove":
-                    if (!ValidId("userId") || (!Flag("isModerator") && Arg("broadcastUserId") != Arg("userId")))
-                        return Results.StatusCode(403);
-                    if (!ValidId("targetId")) return Results.BadRequest();
-                    bool changed = operation == "add" ? shoutouts.Add(Arg("targetId")) : shoutouts.Remove(Arg("targetId"));
-                    return Results.Ok(new { changed });
 
                 case "command":
                 case "reward":

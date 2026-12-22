@@ -51,14 +51,6 @@ try
               result.GetProperty("redemption").GetString() == redemption, "reward " + tier + "/" + broadcaster);
     }
 
-    var editor = new { userId = "1", targetId = "42", isModerator = "true" };
-    Check((await client.PostAsJsonAsync("add", new { userId = "1", targetId = "42" })).StatusCode == HttpStatusCode.Forbidden,
-        "viewer cannot add");
-    await Post("add", editor);
-    Check((await Post("shoutout", new { userId = "42" })).GetProperty("shoutout").GetBoolean(), "shoutout added");
-    await Post("remove", editor);
-    Check(!(await Post("shoutout", new { userId = "42" })).GetProperty("shoutout").GetBoolean(), "shoutout removed");
-
     var incoming = new { direction = "incoming", userId = "42", userName = "alice", viewers = "17" };
     await Post("raid", incoming);
     await Post("raid", incoming);

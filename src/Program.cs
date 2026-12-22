@@ -37,8 +37,6 @@ internal static class Program
                 {
                     DataFolder = folder,
                     GetActions = api.GetCommands,
-                    FindById = api.FindTwitchUser,
-                    FindByLogin = api.FindTwitchUser,
                     LogError = Log
                 };
                 var modules = typeof(Program).Assembly.GetTypes()
