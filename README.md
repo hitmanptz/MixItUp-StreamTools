@@ -8,6 +8,10 @@ Mix It Up doesn't offer the original DLL host. StreamTools reads Twitch users an
 the [Developer API v2](https://mixitup.bot/docs/reference/developer-api) and receives events through
 imported [Group Actions](https://mixitup.bot/docs/actions/group-action). It doesn't edit your bot profile.
 
+### DISCLAIMER
+
+**This project is still in development and may not be fully functional.**
+
 ## Install
 
 1. Extract the Windows x64 package. Run `StreamTools.exe` as your normal Windows user.
